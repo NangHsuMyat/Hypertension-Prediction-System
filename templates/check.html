@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Health Check - Hypertension Prediction</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: #f4f6fb;
+    margin: 0;
+    padding: 0;
+}
+
+.header{
+    background: #2c7be5;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container{
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card{
+    background: white;
+    padding: 25px 20px;
+    border-radius: 10px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    margin-bottom: 25px; /* Added space between cards */
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.15);
+}
+
+.card h3{
+    color: #2c7be5;
+    margin-bottom: 15px;
+}
+
+label{
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input, select{
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+button{
+    background: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #218838;
+}
+
+.back{
+    background: #dc3545;
+    margin-top: 10px;
+}
+
+.back:hover{
+    background: #c82333;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Let's Check Your Hypertension!</h1>
+    <p>Fill the form to predict your hypertension risk</p>
+</div>
+
+<div class="container">
+
+<form action="/predict" method="post">
+
+    <div class="card">
+        <h3>Personal Information</h3>
+        <label for="age">Age</label>
+        <input type="number" name="age" id="age" placeholder="Enter your age" required>
+    </div>
+
+    <div class="card">
+        <h3>Family & Lifestyle</h3>
+        <label for="genetic">Genetic History</label>
+        <select name="genetic" id="genetic" required>
+            <option value="">Select</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label for="smoking">Smoking</label>
+        <select name="smoking" id="smoking" required>
+            <option value="">Select</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label for="alcohol">Alcohol Consumption</label>
+        <select name="alcohol" id="alcohol" required>
+            <option value="">Select</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label for="exercise">Exercise</label>
+        <select name="exercise" id="exercise" required>
+            <option value="">Select</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <h3>Health Details</h3>
+        <label for="stress">Stress Level (1-10)</label>
+        <input type="number" name="stress" id="stress" placeholder="Enter your stress level" min="1" max="10" required>
+
+        <label for="sleep">Sleep Hours per Night</label>
+        <input type="number" name="sleep" id="sleep" placeholder="Enter sleep hours" min="1" max="24" required>
+
+        <label for="bmi">BMI</label>
+        <input type="number" name="bmi" id="bmi" step="0.1" placeholder="Enter your BMI" required>
+    </div>
+
+    <button type="submit">Predict Hypertension</button>
+
+    <a href="/home"><button type="button" class="back">Back Home</button></a>
+
+</form>
+
+</div>
+
+</body>
+</html>

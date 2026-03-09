@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hypertension Prediction System</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;margin:0;}
+.header{background:#2c7be5;color:white;text-align:center;padding:20px;}
+.profile{text-align:center;margin:20px;font-size:18px;}
+.container{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:40px;max-width:900px;margin:auto;}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0px 3px 10px rgba(0,0,0,0.1);}
+.card h3{color:#2c7be5;}
+.buttons{text-align:center;margin:30px;}
+button{padding:12px 25px;font-size:16px;border:none;border-radius:6px;cursor:pointer;margin:10px;}
+.check{background:#28a745;color:white;}
+.logout{background:#dc3545;color:white;}
+.history{max-width:900px;margin:40px auto;background:white;padding:20px;border-radius:10px;}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:center;}
+.delete{background:#dc3545;color:white;padding:6px 12px;border:none;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="header"><h1>Hypertension Prediction System</h1></div>
+<div class="profile">Welcome <b>{{ username }}</b></div>
+
+<div class="container">
+<div class="card">
+<h3>Causes of Hypertension</h3>
+<ul>
+<li>Genetic factors</li>
+<li>Smoking</li>
+<li>Alcohol consumption</li>
+<li>High salt intake</li>
+<li>Obesity</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Symptoms of Hypertension</h3>
+<ul>
+<li>Headache</li>
+<li>Dizziness</li>
+<li>Chest pain</li>
+<li>Shortness of breath</li>
+<li>Blurred vision</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Importance of Sleep</h3>
+<p>Adults should sleep 7-8 hours per night.</p>
+</div>
+
+<div class="card">
+<h3>Exercise Benefits</h3>
+<p>30 minutes daily exercise improves heart health.</p>
+</div>
+</div>
+
+<div class="buttons">
+<a href="/check"><button class="check">Check Your Health</button></a>
+<a href="/logout"><button class="logout">Logout</button></a>
+</div>
+
+<div class="history">
+<h2>Prediction History</h2>
+<table>
+<tr>
+<th>ID</th><th>Age</th><th>BMI</th><th>Stress</th><th>Result</th><th>Action</th>
+</tr>
+{% for row in history %}
+<tr>
+<td>{{ row[0] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[9] }}</td>
+<td>{{ row[6] }}</td>
+<td>{{ row[10] }}</td>
+<td><a href="/delete_history/{{ row[0] }}"><button class="delete">Delete</button></a></td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hypertension Prediction Result</title>
+
+<style>
+body{font-family: Arial; background: #f4f6fb; margin:0; padding:0;}
+.header{background: #2c7be5; color:white; text-align:center; padding:20px;}
+.container{max-width:600px; margin:50px auto; display:flex; flex-direction:column; gap:20px;}
+.card{padding:30px; border-radius:10px; color:white; text-align:center; font-size:22px; font-weight:bold; box-shadow:0px 3px 10px rgba(0,0,0,0.1);}
+.high-risk{background: #dc3545;}
+.low-risk{background: #2c7be5;}
+.hmm-risk{background: #ffc107; color: #000; text-align:left; padding:25px; font-size:18px; font-weight: normal;}
+.info{background:white; padding:20px; border-radius:10px; color:#333; font-size:16px; box-shadow:0px 3px 10px rgba(0,0,0,0.05); text-align:left;}
+button{background:#28a745; color:white; padding:12px 25px; border:none; border-radius:6px; cursor:pointer; font-size:16px; margin-top:20px; width:100%;}
+button:hover{background:#218838;}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Hypertension Prediction Result</h1>
+</div>
+
+<div class="container">
+    <!-- RF Prediction -->
+    <div class="card {% if result == 'High Risk of Hypertension' %}high-risk{% else %}low-risk{% endif %}">
+        {{ result }}
+    </div>
+
+    <!-- HMM-like risk percentage -->
+    <div class="card hmm-risk">
+        <h3>Additional Risk Analysis</h3>
+        <p>Forward Risk: <b>{{ forward_score }}%</b></p>
+        <p>Backward Risk: <b>{{ backward_score }}%</b></p>
+        
+    </div>
+
+    <!-- Advice -->
+    <div class="info">
+        <p>This prediction is based on your lifestyle, genetic history, and health indicators.</p>
+        <ul>
+            <li>Maintain a healthy diet low in salt and fat.</li>
+            <li>Exercise regularly (at least 30 minutes daily).</li>
+            <li>Monitor stress and practice relaxation techniques.</li>
+            <li>Get 7–8 hours of sleep each night.</li>
+            <li>Regularly check your blood pressure if you are at risk.</li>
+        </ul>
+    </div>
+
+    <a href="/home"><button>Back Home</button></a>
+</div>
+
+</body>
+</html>
